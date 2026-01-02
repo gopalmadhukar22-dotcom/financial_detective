@@ -1,0 +1,888 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+                <link href="lib/tom-select/tom-select.css" rel="stylesheet">
+                <script src="lib/tom-select/tom-select.complete.min.js"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 1200px;
+                 background-color: #1a1a2e;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                overflow: auto;
+                background-color: #1a1a2e;
+            }
+            #mynetwork {
+                width: 100%;
+                height: 1200px;
+                min-height: 100vh;
+                border: 2px solid #4a4a6a;
+                border-radius: 10px;
+                box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            }
+            /* Custom Scrollbar */
+            ::-webkit-scrollbar {
+                width: 12px;
+                height: 12px;
+            }
+            ::-webkit-scrollbar-track {
+                background: #16213e;
+                border-radius: 10px;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: #4a4a6a;
+                border-radius: 10px;
+            }
+            ::-webkit-scrollbar-thumb:hover {
+                background: #6a6a8a;
+            }
+            /* Title */
+            .graph-title {
+                text-align: center;
+                color: white;
+                font-family: Arial, sans-serif;
+                padding: 20px;
+                background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+                margin: 0;
+                font-size: 24px;
+                border-bottom: 2px solid #4a4a6a;
+            }
+            .graph-subtitle {
+                text-align: center;
+                color: #aaa;
+                font-family: Arial, sans-serif;
+                padding: 10px;
+                font-size: 14px;
+                background: #16213e;
+            }
+            /* Legend */
+            .legend {
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: rgba(22, 33, 62, 0.95);
+                padding: 15px;
+                border-radius: 10px;
+                border: 1px solid #4a4a6a;
+                z-index: 1000;
+                font-family: Arial, sans-serif;
+                color: white;
+                font-size: 12px;
+                max-height: 400px;
+                overflow-y: auto;
+            }
+            .legend h4 {
+                margin: 0 0 10px 0;
+                border-bottom: 1px solid #4a4a6a;
+                padding-bottom: 5px;
+            }
+            .legend-item {
+                display: flex;
+                align-items: center;
+                margin: 5px 0;
+            }
+            .legend-color {
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                margin-right: 10px;
+                border: 2px solid #fff;
+            }
+            /* Controls hint */
+            .controls-hint {
+                position: fixed;
+                bottom: 20px;
+                left: 20px;
+                background: rgba(22, 33, 62, 0.95);
+                padding: 10px 15px;
+                border-radius: 8px;
+                border: 1px solid #4a4a6a;
+                color: #aaa;
+                font-family: Arial, sans-serif;
+                font-size: 11px;
+                z-index: 1000;
+            }
+        </style>
+        
+        <script>
+        // Entity ID to Name mapping (for value dropdowns)
+        const entityNames = {"e1": "Reliance Industries Limited", "e2": "Reliance Retail Ventures", "e3": "Hamleys", "e4": "\u0bb8\u0bcd\u09b2 9,35,000 crore Revenue", "e5": "Market Competition", "e6": "Mukesh D. Ambani", "e7": "Jio", "e8": "Reliance Foundation", "e9": "Disney", "e10": "\u20b910,71,174 crore Consolidated Revenue", "e11": "\u20b979,020 crore Consolidated Net Profit", "e12": "Regulatory Compliance Risk", "e13": "Cybersecurity Risk", "e14": "Reliance Jio Infocomm", "e15": "\u20b91,32,069 crore Revenue", "e16": "\u20b923,331 crore Net Profit", "e17": "Telecom Competition", "e18": "Mumbai", "e19": "JioPhone", "e20": "Akash M. Ambani", "e21": "Reliance O2C (Oil to Chemicals)", "e22": "\u20b95,76,429 crore Revenue", "e23": "\u20b932,943 crore Net Profit", "e24": "Commodity Price Volatility", "e25": "Jamnagar", "e26": "Petrochemicals", "e27": "Reliance New Energy", "e28": "\u20b915,000 crore Investment", "e29": "Growing Segment", "e30": "Technology Disruption", "e31": "Gujarat", "e32": "Solar Panels", "e33": "Viacom18 Media", "e34": "\u20b912,500 crore Revenue", "e35": "\u20b91,200 crore Profit", "e36": "Content Competition", "e37": "Mumbai", "e38": "JioCinema", "e39": "Vision Express", "e40": "\u20b9500 crore Revenue", "e41": "500+ stores", "e42": "Reliance Brands Limited (RBL)", "e43": "\u20b98,500 crore Revenue", "e44": "Burberry, Hugo Boss, Armani, Steve Madden, GAS", "e45": "Reliance Grocery (Smart & Fresh)", "e46": "\u20b945,000 crore Revenue", "e47": "3,000+ stores", "e48": "Fashion & Lifestyle (Trends)", "e49": "\u20b925,000 crore Revenue", "e50": "2,500+ stores", "e51": "Reliance Digital", "e52": "\u20b935,000 crore Revenue", "e53": "8,500+ stores", "e54": "JioMart", "e55": "\u20b918,000 crore GMV", "e56": "Pan-India online delivery", "e57": "AJIO", "e58": "\u20b95,000 crore GMV", "e59": "Fashion E-commerce", "e60": "\u20b911,156 crore Retail Net Profit", "e61": "Oil and Gas", "e62": "Digital Services", "e63": "New Energy", "e64": "Media and Entertainment"};
+        </script>
+        
+        <script>
+        // Color code to name mapping
+        const colorNames = {
+            '#FF6B6B': '🔴 Company (Red)',
+            '#ff6b6b': '🔴 Company (Red)',
+            '#95E1D3': '🟢 Person (Mint)',
+            '#95e1d3': '🟢 Person (Mint)',
+            '#1E3A8A': '🔵 Dollar Amount (Navy Blue)',
+            '#1e3a8a': '🔵 Dollar Amount (Navy Blue)',
+            '#FFE66D': '🟡 Risk Factor (Yellow)',
+            '#ffe66d': '🟡 Risk Factor (Yellow)',
+            '#87CEEB': '🔵 Sector (Sky Blue)',
+            '#87ceeb': '🔵 Sector (Sky Blue)',
+            '#A8E6CF': '🟢 Location (Light Green)',
+            '#a8e6cf': '🟢 Location (Light Green)',
+            '#DDA0DD': '🟣 Product (Plum)',
+            '#dda0dd': '🟣 Product (Plum)',
+            '#E74C3C': '🔴 OWNS (Red)',
+            '#e74c3c': '🔴 OWNS (Red)',
+            '#16A085': '🔵 REPORTED_AMOUNT (Teal)',
+            '#16a085': '🔵 REPORTED_AMOUNT (Teal)',
+            '#E67E22': '🟠 FACES_RISK (Orange)',
+            '#e67e22': '🟠 FACES_RISK (Orange)',
+            '#2ECC71': '🟢 OPERATES_IN (Green)',
+            '#2ecc71': '🟢 OPERATES_IN (Green)',
+            '#1ABC9C': '🔵 PARTNERED_WITH (Turquoise)',
+            '#1abc9c': '🔵 PARTNERED_WITH (Turquoise)',
+            '#8E44AD': '🟣 MANAGES (Purple)',
+            '#8e44ad': '🟣 MANAGES (Purple)',
+            '#27AE60': '🟢 LOCATED_IN (Green)',
+            '#27ae60': '🟢 LOCATED_IN (Green)',
+            '#D35400': '🟠 PRODUCES (Dark Orange)',
+            '#d35400': '🟠 PRODUCES (Dark Orange)',
+            '#CCCCCC': '⚪ Default (Gray)',
+            '#cccccc': '⚪ Default (Gray)',
+            '#666666': '⚫ Edge (Dark Gray)',
+            '#666666': '⚫ Edge (Dark Gray)'
+        };
+        
+        // Function to replace color codes with names
+        function replaceColorCodes() {
+            // Find all dropdown options and Tom Select items
+            const allOptions = document.querySelectorAll('option, .ts-dropdown-content .option, .item');
+            
+            allOptions.forEach(option => {
+                const text = option.textContent || option.innerText;
+                if (text && text.startsWith('#')) {
+                    const colorName = colorNames[text] || colorNames[text.toLowerCase()];
+                    if (colorName) {
+                        option.textContent = colorName;
+                    }
+                }
+            });
+            
+            // Also handle Tom Select's rendered items
+            const tsItems = document.querySelectorAll('.ts-control .item, .ts-dropdown .option');
+            tsItems.forEach(item => {
+                const text = item.textContent || item.innerText;
+                if (text && text.startsWith('#')) {
+                    const colorName = colorNames[text] || colorNames[text.toLowerCase()];
+                    if (colorName) {
+                        item.textContent = colorName;
+                    }
+                }
+            });
+        }
+        
+        // Run on load and with interval to catch dynamically loaded content
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(replaceColorCodes, 500);
+            setTimeout(replaceColorCodes, 1000);
+            setTimeout(replaceColorCodes, 2000);
+        });
+        
+        window.addEventListener('load', function() {
+            setTimeout(replaceColorCodes, 500);
+            setInterval(replaceColorCodes, 1000);
+        });
+        
+        // Also run when clicking on filter dropdowns
+        document.addEventListener('click', function(e) {
+            setTimeout(replaceColorCodes, 100);
+        });
+        
+        // Rename "edge" to "property" and "node" to "entity" in dropdowns
+        function renameNetworkItems() {
+            // Replace in all option elements
+            const allOptions = document.querySelectorAll('option');
+            allOptions.forEach(option => {
+                const text = option.textContent || option.innerText;
+                if (text === 'edge') {
+                    option.textContent = 'Relationship';
+                } else if (text === 'node') {
+                    option.textContent = 'Entity';
+                }
+            });
+            
+            // Replace in Tom Select dropdown options
+            const tsOptions = document.querySelectorAll('.ts-dropdown-content .option');
+            tsOptions.forEach(option => {
+                const text = option.textContent || option.innerText;
+                if (text === 'edge') {
+                    option.textContent = 'Relationship';
+                } else if (text === 'node') {
+                    option.textContent = 'Entity';
+                }
+            });
+            
+            // Replace in selected items
+            const tsItems = document.querySelectorAll('.ts-control .item');
+            tsItems.forEach(item => {
+                const text = item.textContent || item.innerText;
+                if (text === 'edge') {
+                    item.textContent = 'Relationship';
+                } else if (text === 'node') {
+                    item.textContent = 'Entity';
+                }
+            });
+            
+            // Replace placeholder text "Select a network item"
+            const placeholders = document.querySelectorAll('.ts-control input[placeholder]');
+            placeholders.forEach(input => {
+                if (input.placeholder === 'Select a network item') {
+                    input.placeholder = 'Select Entity or Relationship';
+                }
+            });
+            
+            // Also replace in any visible text
+            const wrappers = document.querySelectorAll('.ts-wrapper');
+            wrappers.forEach(wrapper => {
+                const placeholder = wrapper.querySelector('.ts-placeholder');
+                if (placeholder && placeholder.textContent === 'Select a network item') {
+                    placeholder.textContent = 'Select Entity or Relationship';
+                }
+            });
+        }
+        
+        // Run network item renaming
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(renameNetworkItems, 500);
+            setTimeout(renameNetworkItems, 1000);
+            setTimeout(renameNetworkItems, 2000);
+        });
+        
+        window.addEventListener('load', function() {
+            setTimeout(renameNetworkItems, 500);
+            setInterval(renameNetworkItems, 1000);
+        });
+        
+        document.addEventListener('click', function(e) {
+            setTimeout(renameNetworkItems, 100);
+        });
+        
+        // Rename technical property names to business-friendly names
+        const propertyNames = {
+            // Entity (Node) properties
+            'borderWidth': 'Emphasis Level',
+            'borderWidthSelected': 'Selection Highlight',
+            'color': 'Entity Type',
+            'font': 'Label Format',
+            'id': 'Entity ID',
+            'label': 'Entity Name',
+            'shape': 'Entity Category',
+            'size': 'Business Scale',
+            'title': 'Business Description',
+            'value': 'Financial Value',
+            'hidden': 'Visibility Status',
+            'physics': 'Layout Behavior',
+            'x': 'Horizontal Position',
+            'y': 'Vertical Position',
+            'fixed': 'Pinned Position',
+            'mass': 'Importance Weight',
+            // Relationship (Edge) properties
+            'from': 'Source Company',
+            'to': 'Target Company',
+            'arrows': 'Direction Flow',
+            'dashes': 'Connection Type',
+            'width': 'Relationship Strength',
+            'smooth': 'Connection Style',
+            'length': 'Relationship Distance'
+        };
+        
+        function renamePropertyNames() {
+            const allOptions = document.querySelectorAll('option');
+            allOptions.forEach(option => {
+                const text = option.textContent || option.innerText;
+                if (propertyNames[text]) {
+                    option.textContent = propertyNames[text];
+                }
+            });
+            
+            // Tom Select dropdown options
+            const tsOptions = document.querySelectorAll('.ts-dropdown-content .option');
+            tsOptions.forEach(option => {
+                const text = option.textContent || option.innerText;
+                if (propertyNames[text]) {
+                    option.textContent = propertyNames[text];
+                }
+            });
+            
+            // Selected items
+            const tsItems = document.querySelectorAll('.ts-control .item');
+            tsItems.forEach(item => {
+                const text = item.textContent || item.innerText;
+                if (propertyNames[text]) {
+                    item.textContent = propertyNames[text];
+                }
+            });
+            
+            // Replace "Select a property..." placeholder
+            const placeholders = document.querySelectorAll('.ts-control input[placeholder]');
+            placeholders.forEach(input => {
+                if (input.placeholder === 'Select a property...') {
+                    input.placeholder = 'Select an Attribute...';
+                }
+            });
+            
+            const tsPlaceholders = document.querySelectorAll('.ts-placeholder');
+            tsPlaceholders.forEach(placeholder => {
+                if (placeholder.textContent === 'Select a property...') {
+                    placeholder.textContent = 'Select an Attribute...';
+                }
+            });
+        }
+        
+        // Run property renaming
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(renamePropertyNames, 500);
+            setTimeout(renamePropertyNames, 1000);
+            setTimeout(renamePropertyNames, 2000);
+        });
+        
+        window.addEventListener('load', function() {
+            setTimeout(renamePropertyNames, 500);
+            setInterval(renamePropertyNames, 1000);
+        });
+        
+        document.addEventListener('click', function(e) {
+            setTimeout(renamePropertyNames, 100);
+        });
+        
+        // Replace entity IDs (e1, e2, etc.) with entity names in value dropdowns
+        function replaceEntityIds() {
+            const allOptions = document.querySelectorAll('option');
+            allOptions.forEach(option => {
+                const text = option.textContent || option.innerText;
+                // Check if text matches entity ID pattern (e followed by numbers)
+                if (text && /^e\d+$/.test(text)) {
+                    const entityName = entityNames[text];
+                    if (entityName) {
+                        option.textContent = entityName;
+                    }
+                }
+            });
+            
+            // Tom Select dropdown options
+            const tsOptions = document.querySelectorAll('.ts-dropdown-content .option');
+            tsOptions.forEach(option => {
+                const text = option.textContent || option.innerText;
+                if (text && /^e\d+$/.test(text)) {
+                    const entityName = entityNames[text];
+                    if (entityName) {
+                        option.textContent = entityName;
+                    }
+                }
+            });
+            
+            // Selected items in Tom Select
+            const tsItems = document.querySelectorAll('.ts-control .item');
+            tsItems.forEach(item => {
+                const text = item.textContent || item.innerText;
+                if (text && /^e\d+$/.test(text)) {
+                    const entityName = entityNames[text];
+                    if (entityName) {
+                        item.textContent = entityName;
+                    }
+                }
+            });
+            
+            // Also replace "Select value(s)..." placeholder
+            const placeholders = document.querySelectorAll('.ts-control input[placeholder]');
+            placeholders.forEach(input => {
+                if (input.placeholder === 'Select value(s)...') {
+                    input.placeholder = 'Select Entity Name(s)...';
+                }
+            });
+            
+            const tsPlaceholders = document.querySelectorAll('.ts-placeholder');
+            tsPlaceholders.forEach(placeholder => {
+                if (placeholder.textContent === 'Select value(s)...') {
+                    placeholder.textContent = 'Select Entity Name(s)...';
+                }
+            });
+        }
+        
+        // Run entity ID replacement
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(replaceEntityIds, 500);
+            setTimeout(replaceEntityIds, 1000);
+            setTimeout(replaceEntityIds, 2000);
+        });
+        
+        window.addEventListener('load', function() {
+            setTimeout(replaceEntityIds, 500);
+            setInterval(replaceEntityIds, 1000);
+        });
+        
+        document.addEventListener('click', function(e) {
+            setTimeout(replaceEntityIds, 100);
+        });
+        </script>
+        </head>
+
+
+    <body>
+        <div class="graph-title">🔍 The Financial Detective - Knowledge Graph</div>
+        <div class="graph-subtitle">Reliance Industries Limited - Hierarchical Structure</div>
+        <div class="legend">
+            <h4>📊 Entity Types</h4>
+            <div class="legend-item"><div class="legend-color" style="background:#FF6B6B"></div>Company</div>
+            <div class="legend-item"><div class="legend-color" style="background:#95E1D3"></div>Person</div>
+            <div class="legend-item"><div class="legend-color" style="background:#1E3A8A"></div>Dollar Amount</div>
+            <div class="legend-item"><div class="legend-color" style="background:#FFE66D"></div>Risk Factor</div>
+            <div class="legend-item"><div class="legend-color" style="background:#87CEEB"></div>Sector</div>
+            <div class="legend-item"><div class="legend-color" style="background:#A8E6CF"></div>Location</div>
+            <div class="legend-item"><div class="legend-color" style="background:#DDA0DD"></div>Product</div>
+        </div>
+        <div class="controls-hint">
+            🖱️ Scroll to zoom | Drag to pan | Click node to select | Double-click to focus
+        </div>
+        
+        <div class="card" style="width: 100%">
+            
+                <div id="select-menu" class="card-header">
+                    <div class="row no-gutters">
+                        <div class="col-10 pb-2">
+                            <select
+                            class="form-select"
+                            aria-label="Default select example"
+                            onchange="selectNode([value]);"
+                            id="select-node"
+                            placeholder="Search by name..."
+                            >
+                                <option selected>Select a Node by Name</option>
+                                
+                                    <option value="e1">Reliance Industries Limited</option>
+                                
+                                    <option value="e2">Reliance Retail Ventures</option>
+                                
+                                    <option value="e3">Hamleys</option>
+                                
+                                    <option value="e4">ஸ்ল 9,35,000 crore Revenue</option>
+                                
+                                    <option value="e5">Market Competition</option>
+                                
+                                    <option value="e6">Mukesh D. Ambani</option>
+                                
+                                    <option value="e7">Jio</option>
+                                
+                                    <option value="e8">Reliance Foundation</option>
+                                
+                                    <option value="e9">Disney</option>
+                                
+                                    <option value="e10">₹10,71,174 crore Consolidated Revenue</option>
+                                
+                                    <option value="e11">₹79,020 crore Consolidated Net Profit</option>
+                                
+                                    <option value="e12">Regulatory Compliance Risk</option>
+                                
+                                    <option value="e13">Cybersecurity Risk</option>
+                                
+                                    <option value="e14">Reliance Jio Infocomm</option>
+                                
+                                    <option value="e15">₹1,32,069 crore Revenue</option>
+                                
+                                    <option value="e16">₹23,331 crore Net Profit</option>
+                                
+                                    <option value="e17">Telecom Competition</option>
+                                
+                                    <option value="e18">Mumbai</option>
+                                
+                                    <option value="e19">JioPhone</option>
+                                
+                                    <option value="e20">Akash M. Ambani</option>
+                                
+                                    <option value="e21">Reliance O2C (Oil to Chemicals)</option>
+                                
+                                    <option value="e22">₹5,76,429 crore Revenue</option>
+                                
+                                    <option value="e23">₹32,943 crore Net Profit</option>
+                                
+                                    <option value="e24">Commodity Price Volatility</option>
+                                
+                                    <option value="e25">Jamnagar</option>
+                                
+                                    <option value="e26">Petrochemicals</option>
+                                
+                                    <option value="e27">Reliance New Energy</option>
+                                
+                                    <option value="e28">₹15,000 crore Investment</option>
+                                
+                                    <option value="e29">Growing Segment</option>
+                                
+                                    <option value="e30">Technology Disruption</option>
+                                
+                                    <option value="e31">Gujarat</option>
+                                
+                                    <option value="e32">Solar Panels</option>
+                                
+                                    <option value="e33">Viacom18 Media</option>
+                                
+                                    <option value="e34">₹12,500 crore Revenue</option>
+                                
+                                    <option value="e35">₹1,200 crore Profit</option>
+                                
+                                    <option value="e36">Content Competition</option>
+                                
+                                    <option value="e37">Mumbai</option>
+                                
+                                    <option value="e38">JioCinema</option>
+                                
+                                    <option value="e39">Vision Express</option>
+                                
+                                    <option value="e40">₹500 crore Revenue</option>
+                                
+                                    <option value="e41">500+ stores</option>
+                                
+                                    <option value="e42">Reliance Brands Limited (RBL)</option>
+                                
+                                    <option value="e43">₹8,500 crore Revenue</option>
+                                
+                                    <option value="e44">Burberry, Hugo Boss, Armani, Steve Madden, GAS</option>
+                                
+                                    <option value="e45">Reliance Grocery (Smart & Fresh)</option>
+                                
+                                    <option value="e46">₹45,000 crore Revenue</option>
+                                
+                                    <option value="e47">3,000+ stores</option>
+                                
+                                    <option value="e48">Fashion & Lifestyle (Trends)</option>
+                                
+                                    <option value="e49">₹25,000 crore Revenue</option>
+                                
+                                    <option value="e50">2,500+ stores</option>
+                                
+                                    <option value="e51">Reliance Digital</option>
+                                
+                                    <option value="e52">₹35,000 crore Revenue</option>
+                                
+                                    <option value="e53">8,500+ stores</option>
+                                
+                                    <option value="e54">JioMart</option>
+                                
+                                    <option value="e55">₹18,000 crore GMV</option>
+                                
+                                    <option value="e56">Pan-India online delivery</option>
+                                
+                                    <option value="e57">AJIO</option>
+                                
+                                    <option value="e58">₹5,000 crore GMV</option>
+                                
+                                    <option value="e59">Fashion E-commerce</option>
+                                
+                                    <option value="e60">₹11,156 crore Retail Net Profit</option>
+                                
+                                    <option value="e61">Oil and Gas</option>
+                                
+                                    <option value="e62">Digital Services</option>
+                                
+                                    <option value="e63">New Energy</option>
+                                
+                                    <option value="e64">Media and Entertainment</option>
+                                
+                            </select>
+                        </div>
+                        <div class="col-2 pb-2">
+                            <button type="button" class="btn btn-primary btn-block" onclick="neighbourhoodHighlight({nodes: []});">Reset Selection</button>
+                        </div>
+                    </div>
+                </div>
+            
+            
+              <div id="filter-menu" class="card-header">
+                <div class="row no-gutters">
+                  <div class="col-3 pb-2">
+                    <select
+                            class="form-select"
+                            aria-label="Default select example"
+                            onchange="updateFilter(value, 'item')"
+                            id="select-item"
+                        >
+                        <option value="">Select a network item</option>
+                        <option value="edge">edge</option>
+                        <option value="node">node</option>
+                    </select>
+                  </div>
+                  <div class="col-3 pb-2">
+                    <select
+                            class="form-select"
+                            aria-label="Default select example"
+                            onchange="updateFilter(value, 'property')"
+                            id="select-property"
+                        >
+                        <option value="">Select a property...</option>
+                    </select>
+                  </div>
+                  <div class="col-3 pb-2">
+                    <select
+                            class="form-select"
+                            aria-label="Default select example"
+                            id="select-value"
+                        >
+                        <option value="">Select value(s)...</option>
+                    </select>
+                  </div>
+                  <div class="col-1 pb-2">
+                    <button type="button" class="btn btn-primary btn-block" onclick="highlightFilter(filter);">Filter</button>
+                  </div>
+                  <div class="col-2 pb-2">
+                    <button type="button" class="btn btn-primary btn-block" onclick="clearFilter(true)">Reset Selection</button>
+                  </div>
+                </div>
+              </div>
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+                  new TomSelect("#select-node",{
+                      create: false,
+                      sortField: {
+                          field: "text",
+                          direction: "asc"
+                      }
+                  });
+              
+
+              
+                  // explicitly using onItemAdd and this function as we need to save multiple values
+                  let updateValueFilter = function() {
+                      return function () {
+                      filter['value'].push(arguments[0])
+                      }
+                  }
+
+                  let valueControl = new TomSelect("#select-value",{
+                      maxItems: null,
+                      valueField: 'id',
+                      labelField: 'title',
+                      searchField: 'title',
+                      create: false,
+                      sortField: {
+                          field: "text",
+                          direction: "asc"
+                      },
+                      onItemAdd: updateValueFilter()
+                  });
+
+                  let addValues = function() {
+                      return function () {
+                          // clear the current value options and add the selected attribute values
+                          // tom-select handles duplicates
+                          let selectedProperty = arguments[0];
+                          valueControl.clear();
+                          valueControl.clearOptions();
+                          filter['value'] = []
+                          if (filter['item'] === 'node') {
+                              for (let each in allNodes) {
+                                  valueControl.addOption({
+                                      id:allNodes[each][selectedProperty],
+                                      title:allNodes[each][selectedProperty]
+                                  })
+                              }
+                          }
+                          else if (filter['item'] === 'edge') {
+                              for (let each in allEdges) {
+                                  valueControl.addOption({
+                                      id:allEdges[each][selectedProperty],
+                                      title:allEdges[each][selectedProperty]
+                                  })
+                              }
+                          }
+                      }
+                  };
+
+                  let propControl = new TomSelect("#select-property",{
+                      valueField: 'id',
+                      labelField: 'title',
+                      searchField: 'title',
+                      create: false,
+                      sortField: {
+                          field: "text",
+                          direction: "asc"
+                      },
+                      onItemAdd: addValues()
+                  });
+
+                  let addProperties = function() {
+                      return function () {
+                          // loops through the selected network item and adds the attributes to dropdown
+                          // tom-select handles duplicates
+                          clearFilter(false)
+                          if (arguments[0] === 'edge') {
+                              for (let each in allEdges) {
+                                  if (allEdges.hasOwnProperty(each)) {
+                                      for (let eachProp in allEdges[each]) {
+                                          if (allEdges[each].hasOwnProperty(eachProp)) {
+                                              propControl.addOption({id: eachProp, title: eachProp})
+                                          }
+                                      }
+                                  }
+                              }
+                          }
+                          else if (arguments[0] === 'node') {
+                              for (let each in allNodes) {
+                                  if (allNodes.hasOwnProperty(each)) {
+                                      for (let eachProp in allNodes[each]) {
+                                          if (allNodes[each].hasOwnProperty(eachProp)
+                                              && (eachProp !== 'hidden' && eachProp !== 'savedLabel'
+                                                  && eachProp !== 'hiddenLabel')) {
+                                              propControl.addOption({id: eachProp, title: eachProp})
+
+                                          }
+                                      }
+                                  }
+                              }
+                          }
+                      }
+                  };
+
+                  let itemControl = new TomSelect("#select-item",{
+                      create: false,
+                      sortField:{
+                          field: "text",
+                          direction: "asc"
+                      },
+                      onItemAdd: addProperties()
+                  });
+
+                  function clearFilter(reset) {
+                      // utility function to clear all the selected filter options
+                      // if reset is set to true, the existing filter will be removed
+                      // else, only the dropdown options are cleared
+                      propControl.clear();
+                      propControl.clearOptions();
+                      valueControl.clear();
+                      valueControl.clearOptions();
+                      filter = {
+                          item : '',
+                          property : '',
+                          value : []
+                      }
+                      if (reset) {
+                          itemControl.clear();
+                          filterHighlight({nodes: []})
+                      }
+                  }
+
+                  function updateFilter(value, key) {
+                      // key could be 'item' or 'property' and value is as selected in dropdown
+                      filter[key] = value
+                  }
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e1", "label": "Reliance Industries Limit...", "shape": "dot", "size": 70, "title": "Reliance Industries Limited\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e2", "label": "Reliance Retail Ventures", "shape": "dot", "size": 50, "title": "Reliance Retail Ventures\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e3", "label": "Hamleys", "shape": "dot", "size": 50, "title": "Hamleys\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e4", "label": "\u0bb8\u0bcd\u09b2 9,35,000 crore Revenu...", "shape": "dot", "size": 40, "title": "\u0bb8\u0bcd\u09b2 9,35,000 crore Revenue\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FFE66D", "font": {"color": "white"}, "id": "e5", "label": "Market Competition", "shape": "dot", "size": 40, "title": "Market Competition\nType: RISK_FACTOR"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#95E1D3", "font": {"color": "white"}, "id": "e6", "label": "Mukesh D. Ambani", "shape": "dot", "size": 60, "title": "Mukesh D. Ambani\nType: PERSON"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e7", "label": "Jio", "shape": "dot", "size": 50, "title": "Jio\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e8", "label": "Reliance Foundation", "shape": "dot", "size": 50, "title": "Reliance Foundation\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e9", "label": "Disney", "shape": "dot", "size": 50, "title": "Disney\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e10", "label": "\u20b910,71,174 crore Consolid...", "shape": "dot", "size": 40, "title": "\u20b910,71,174 crore Consolidated Revenue\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e11", "label": "\u20b979,020 crore Consolidate...", "shape": "dot", "size": 40, "title": "\u20b979,020 crore Consolidated Net Profit\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FFE66D", "font": {"color": "white"}, "id": "e12", "label": "Regulatory Compliance Ris...", "shape": "dot", "size": 40, "title": "Regulatory Compliance Risk\nType: RISK_FACTOR"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FFE66D", "font": {"color": "white"}, "id": "e13", "label": "Cybersecurity Risk", "shape": "dot", "size": 40, "title": "Cybersecurity Risk\nType: RISK_FACTOR"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e14", "label": "Reliance Jio Infocomm", "shape": "dot", "size": 50, "title": "Reliance Jio Infocomm\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e15", "label": "\u20b91,32,069 crore Revenue", "shape": "dot", "size": 40, "title": "\u20b91,32,069 crore Revenue\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e16", "label": "\u20b923,331 crore Net Profit", "shape": "dot", "size": 40, "title": "\u20b923,331 crore Net Profit\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FFE66D", "font": {"color": "white"}, "id": "e17", "label": "Telecom Competition", "shape": "dot", "size": 40, "title": "Telecom Competition\nType: RISK_FACTOR"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#A8E6CF", "font": {"color": "white"}, "id": "e18", "label": "Mumbai", "shape": "dot", "size": 35, "title": "Mumbai\nType: LOCATION"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#DDA0DD", "font": {"color": "white"}, "id": "e19", "label": "JioPhone", "shape": "dot", "size": 35, "title": "JioPhone\nType: PRODUCT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#95E1D3", "font": {"color": "white"}, "id": "e20", "label": "Akash M. Ambani", "shape": "dot", "size": 45, "title": "Akash M. Ambani\nType: PERSON"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e21", "label": "Reliance O2C (Oil to Chem...", "shape": "dot", "size": 50, "title": "Reliance O2C (Oil to Chemicals)\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e22", "label": "\u20b95,76,429 crore Revenue", "shape": "dot", "size": 40, "title": "\u20b95,76,429 crore Revenue\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e23", "label": "\u20b932,943 crore Net Profit", "shape": "dot", "size": 40, "title": "\u20b932,943 crore Net Profit\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FFE66D", "font": {"color": "white"}, "id": "e24", "label": "Commodity Price Volatilit...", "shape": "dot", "size": 40, "title": "Commodity Price Volatility\nType: RISK_FACTOR"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#A8E6CF", "font": {"color": "white"}, "id": "e25", "label": "Jamnagar", "shape": "dot", "size": 35, "title": "Jamnagar\nType: LOCATION"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#DDA0DD", "font": {"color": "white"}, "id": "e26", "label": "Petrochemicals", "shape": "dot", "size": 35, "title": "Petrochemicals\nType: PRODUCT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e27", "label": "Reliance New Energy", "shape": "dot", "size": 50, "title": "Reliance New Energy\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e28", "label": "\u20b915,000 crore Investment", "shape": "dot", "size": 40, "title": "\u20b915,000 crore Investment\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e29", "label": "Growing Segment", "shape": "dot", "size": 40, "title": "Growing Segment\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FFE66D", "font": {"color": "white"}, "id": "e30", "label": "Technology Disruption", "shape": "dot", "size": 40, "title": "Technology Disruption\nType: RISK_FACTOR"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#A8E6CF", "font": {"color": "white"}, "id": "e31", "label": "Gujarat", "shape": "dot", "size": 35, "title": "Gujarat\nType: LOCATION"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#DDA0DD", "font": {"color": "white"}, "id": "e32", "label": "Solar Panels", "shape": "dot", "size": 35, "title": "Solar Panels\nType: PRODUCT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e33", "label": "Viacom18 Media", "shape": "dot", "size": 50, "title": "Viacom18 Media\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e34", "label": "\u20b912,500 crore Revenue", "shape": "dot", "size": 40, "title": "\u20b912,500 crore Revenue\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e35", "label": "\u20b91,200 crore Profit", "shape": "dot", "size": 40, "title": "\u20b91,200 crore Profit\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FFE66D", "font": {"color": "white"}, "id": "e36", "label": "Content Competition", "shape": "dot", "size": 40, "title": "Content Competition\nType: RISK_FACTOR"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#A8E6CF", "font": {"color": "white"}, "id": "e37", "label": "Mumbai", "shape": "dot", "size": 35, "title": "Mumbai\nType: LOCATION"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#DDA0DD", "font": {"color": "white"}, "id": "e38", "label": "JioCinema", "shape": "dot", "size": 35, "title": "JioCinema\nType: PRODUCT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e39", "label": "Vision Express", "shape": "dot", "size": 50, "title": "Vision Express\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e40", "label": "\u20b9500 crore Revenue", "shape": "dot", "size": 40, "title": "\u20b9500 crore Revenue\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#DDA0DD", "font": {"color": "white"}, "id": "e41", "label": "500+ stores", "shape": "dot", "size": 35, "title": "500+ stores\nType: PRODUCT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e42", "label": "Reliance Brands Limited (...", "shape": "dot", "size": 50, "title": "Reliance Brands Limited (RBL)\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e43", "label": "\u20b98,500 crore Revenue", "shape": "dot", "size": 40, "title": "\u20b98,500 crore Revenue\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#DDA0DD", "font": {"color": "white"}, "id": "e44", "label": "Burberry, Hugo Boss, Arma...", "shape": "dot", "size": 35, "title": "Burberry, Hugo Boss, Armani, Steve Madden, GAS\nType: PRODUCT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e45", "label": "Reliance Grocery (Smart \u0026...", "shape": "dot", "size": 50, "title": "Reliance Grocery (Smart \u0026 Fresh)\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e46", "label": "\u20b945,000 crore Revenue", "shape": "dot", "size": 40, "title": "\u20b945,000 crore Revenue\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#DDA0DD", "font": {"color": "white"}, "id": "e47", "label": "3,000+ stores", "shape": "dot", "size": 35, "title": "3,000+ stores\nType: PRODUCT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e48", "label": "Fashion \u0026 Lifestyle (Tren...", "shape": "dot", "size": 50, "title": "Fashion \u0026 Lifestyle (Trends)\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e49", "label": "\u20b925,000 crore Revenue", "shape": "dot", "size": 40, "title": "\u20b925,000 crore Revenue\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#DDA0DD", "font": {"color": "white"}, "id": "e50", "label": "2,500+ stores", "shape": "dot", "size": 35, "title": "2,500+ stores\nType: PRODUCT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e51", "label": "Reliance Digital", "shape": "dot", "size": 50, "title": "Reliance Digital\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e52", "label": "\u20b935,000 crore Revenue", "shape": "dot", "size": 40, "title": "\u20b935,000 crore Revenue\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#DDA0DD", "font": {"color": "white"}, "id": "e53", "label": "8,500+ stores", "shape": "dot", "size": 35, "title": "8,500+ stores\nType: PRODUCT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e54", "label": "JioMart", "shape": "dot", "size": 50, "title": "JioMart\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e55", "label": "\u20b918,000 crore GMV", "shape": "dot", "size": 40, "title": "\u20b918,000 crore GMV\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#DDA0DD", "font": {"color": "white"}, "id": "e56", "label": "Pan-India online delivery", "shape": "dot", "size": 35, "title": "Pan-India online delivery\nType: PRODUCT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#FF6B6B", "font": {"color": "white"}, "id": "e57", "label": "AJIO", "shape": "dot", "size": 50, "title": "AJIO\nType: COMPANY"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e58", "label": "\u20b95,000 crore GMV", "shape": "dot", "size": 40, "title": "\u20b95,000 crore GMV\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#DDA0DD", "font": {"color": "white"}, "id": "e59", "label": "Fashion E-commerce", "shape": "dot", "size": 35, "title": "Fashion E-commerce\nType: PRODUCT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#1E3A8A", "font": {"color": "white"}, "id": "e60", "label": "\u20b911,156 crore Retail Net ...", "shape": "dot", "size": 40, "title": "\u20b911,156 crore Retail Net Profit\nType: DOLLAR_AMOUNT"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#87CEEB", "font": {"color": "white"}, "id": "e61", "label": "Oil and Gas", "shape": "dot", "size": 35, "title": "Oil and Gas\nType: SECTOR"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#87CEEB", "font": {"color": "white"}, "id": "e62", "label": "Digital Services", "shape": "dot", "size": 35, "title": "Digital Services\nType: SECTOR"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#87CEEB", "font": {"color": "white"}, "id": "e63", "label": "New Energy", "shape": "dot", "size": 35, "title": "New Energy\nType: SECTOR"}, {"borderWidth": 3, "borderWidthSelected": 5, "color": "#87CEEB", "font": {"color": "white"}, "id": "e64", "label": "Media and Entertainment", "shape": "dot", "size": 35, "title": "Media and Entertainment\nType: SECTOR"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "#E74C3C", "from": "e1", "label": "OWNS", "title": "OWNS", "to": "e2", "width": 2}, {"arrows": "to", "color": "#E74C3C", "from": "e1", "label": "OWNS", "title": "OWNS", "to": "e14", "width": 2}, {"arrows": "to", "color": "#E74C3C", "from": "e1", "label": "OWNS", "title": "OWNS", "to": "e21", "width": 2}, {"arrows": "to", "color": "#E74C3C", "from": "e1", "label": "OWNS", "title": "OWNS", "to": "e27", "width": 2}, {"arrows": "to", "color": "#E74C3C", "from": "e1", "label": "OWNS", "title": "OWNS", "to": "e33", "width": 2}, {"arrows": "to", "color": "#E74C3C", "from": "e1", "label": "OWNS", "title": "OWNS", "to": "e7", "width": 2}, {"arrows": "to", "color": "#E74C3C", "from": "e1", "label": "OWNS", "title": "OWNS", "to": "e8", "width": 2}, {"arrows": "to", "color": "#1ABC9C", "from": "e1", "label": "PARTNERED_WITH", "title": "PARTNERED_WITH", "to": "e9", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e1", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e10", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e1", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e11", "width": 2}, {"arrows": "to", "color": "#E67E22", "from": "e1", "label": "FACES_RISK", "title": "FACES_RISK", "to": "e12", "width": 2}, {"arrows": "to", "color": "#E67E22", "from": "e1", "label": "FACES_RISK", "title": "FACES_RISK", "to": "e13", "width": 2}, {"arrows": "to", "color": "#2ECC71", "from": "e1", "label": "OPERATES_IN", "title": "OPERATES_IN", "to": "e61", "width": 2}, {"arrows": "to", "color": "#2ECC71", "from": "e1", "label": "OPERATES_IN", "title": "OPERATES_IN", "to": "e62", "width": 2}, {"arrows": "to", "color": "#2ECC71", "from": "e1", "label": "OPERATES_IN", "title": "OPERATES_IN", "to": "e63", "width": 2}, {"arrows": "to", "color": "#2ECC71", "from": "e1", "label": "OPERATES_IN", "title": "OPERATES_IN", "to": "e64", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e1", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e4", "width": 2}, {"arrows": "to", "color": "#E67E22", "from": "e1", "label": "FACES_RISK", "title": "FACES_RISK", "to": "e5", "width": 2}, {"arrows": "to", "color": "#E74C3C", "from": "e2", "label": "OWNS", "title": "OWNS", "to": "e3", "width": 2}, {"arrows": "to", "color": "#E74C3C", "from": "e2", "label": "OWNS", "title": "OWNS", "to": "e39", "width": 2}, {"arrows": "to", "color": "#E74C3C", "from": "e2", "label": "OWNS", "title": "OWNS", "to": "e42", "width": 2}, {"arrows": "to", "color": "#E74C3C", "from": "e2", "label": "OWNS", "title": "OWNS", "to": "e45", "width": 2}, {"arrows": "to", "color": "#E74C3C", "from": "e2", "label": "OWNS", "title": "OWNS", "to": "e48", "width": 2}, {"arrows": "to", "color": "#E74C3C", "from": "e2", "label": "OWNS", "title": "OWNS", "to": "e51", "width": 2}, {"arrows": "to", "color": "#E74C3C", "from": "e2", "label": "OWNS", "title": "OWNS", "to": "e54", "width": 2}, {"arrows": "to", "color": "#E74C3C", "from": "e2", "label": "OWNS", "title": "OWNS", "to": "e57", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e2", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e60", "width": 2}, {"arrows": "to", "color": "#8E44AD", "from": "e6", "label": "MANAGES", "title": "MANAGES", "to": "e1", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e14", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e15", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e14", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e16", "width": 2}, {"arrows": "to", "color": "#E67E22", "from": "e14", "label": "FACES_RISK", "title": "FACES_RISK", "to": "e17", "width": 2}, {"arrows": "to", "color": "#27AE60", "from": "e14", "label": "LOCATED_IN", "title": "LOCATED_IN", "to": "e18", "width": 2}, {"arrows": "to", "color": "#D35400", "from": "e14", "label": "PRODUCES", "title": "PRODUCES", "to": "e19", "width": 2}, {"arrows": "to", "color": "#8E44AD", "from": "e20", "label": "MANAGES", "title": "MANAGES", "to": "e14", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e21", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e22", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e21", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e23", "width": 2}, {"arrows": "to", "color": "#E67E22", "from": "e21", "label": "FACES_RISK", "title": "FACES_RISK", "to": "e24", "width": 2}, {"arrows": "to", "color": "#27AE60", "from": "e21", "label": "LOCATED_IN", "title": "LOCATED_IN", "to": "e25", "width": 2}, {"arrows": "to", "color": "#D35400", "from": "e21", "label": "PRODUCES", "title": "PRODUCES", "to": "e26", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e27", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e28", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e27", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e29", "width": 2}, {"arrows": "to", "color": "#E67E22", "from": "e27", "label": "FACES_RISK", "title": "FACES_RISK", "to": "e30", "width": 2}, {"arrows": "to", "color": "#27AE60", "from": "e27", "label": "LOCATED_IN", "title": "LOCATED_IN", "to": "e31", "width": 2}, {"arrows": "to", "color": "#D35400", "from": "e27", "label": "PRODUCES", "title": "PRODUCES", "to": "e32", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e33", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e34", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e33", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e35", "width": 2}, {"arrows": "to", "color": "#E67E22", "from": "e33", "label": "FACES_RISK", "title": "FACES_RISK", "to": "e36", "width": 2}, {"arrows": "to", "color": "#27AE60", "from": "e33", "label": "LOCATED_IN", "title": "LOCATED_IN", "to": "e37", "width": 2}, {"arrows": "to", "color": "#D35400", "from": "e33", "label": "PRODUCES", "title": "PRODUCES", "to": "e38", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e39", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e40", "width": 2}, {"arrows": "to", "color": "#D35400", "from": "e39", "label": "PRODUCES", "title": "PRODUCES", "to": "e41", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e42", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e43", "width": 2}, {"arrows": "to", "color": "#D35400", "from": "e42", "label": "PRODUCES", "title": "PRODUCES", "to": "e44", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e45", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e46", "width": 2}, {"arrows": "to", "color": "#D35400", "from": "e45", "label": "PRODUCES", "title": "PRODUCES", "to": "e47", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e48", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e49", "width": 2}, {"arrows": "to", "color": "#D35400", "from": "e48", "label": "PRODUCES", "title": "PRODUCES", "to": "e50", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e51", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e52", "width": 2}, {"arrows": "to", "color": "#D35400", "from": "e51", "label": "PRODUCES", "title": "PRODUCES", "to": "e53", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e54", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e55", "width": 2}, {"arrows": "to", "color": "#D35400", "from": "e54", "label": "PRODUCES", "title": "PRODUCES", "to": "e56", "width": 2}, {"arrows": "to", "color": "#16A085", "from": "e57", "label": "REPORTED_AMOUNT", "title": "REPORTED_AMOUNT", "to": "e58", "width": 2}, {"arrows": "to", "color": "#D35400", "from": "e57", "label": "PRODUCES", "title": "PRODUCES", "to": "e59", "width": 2}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"nodes": {"font": {"size": 14, "face": "arial", "color": "white", "strokeWidth": 2, "strokeColor": "#000000"}, "scaling": {"min": 30, "max": 60}, "shadow": true}, "edges": {"font": {"size": 11, "face": "arial", "color": "#AAAAAA", "strokeWidth": 0}, "color": {"inherit": false}, "smooth": {"enabled": true, "type": "curvedCW", "roundness": 0.2}, "arrows": {"to": {"enabled": true, "scaleFactor": 1.2}}, "shadow": true}, "physics": {"enabled": true, "barnesHut": {"gravitationalConstant": -8000, "centralGravity": 0.3, "springLength": 250, "springConstant": 0.04, "damping": 0.09}, "minVelocity": 0.75, "solver": "barnesHut"}, "interaction": {"hover": true, "tooltipDelay": 100, "hideEdgesOnDrag": false, "navigationButtons": true, "keyboard": {"enabled": true}, "zoomView": true, "dragView": true}, "configure": {"enabled": false}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+                    network.on("selectNode", neighbourhoodHighlight);
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

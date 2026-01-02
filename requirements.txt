@@ -1,0 +1,17 @@
+# The Financial Detective - Dependencies
+
+# PDF Processing
+pdfplumber
+
+# HTTP requests (for Ollama API)
+requests
+
+# Graph Visualization
+networkx
+matplotlib
+
+# JSON Schema Validation
+jsonschema
+
+# For interactive visualization
+pyvis

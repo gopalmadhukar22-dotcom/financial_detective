@@ -1,0 +1,1024 @@
+{
+  "metadata": {
+    "source": "RIL-Integrated-Annual-Report-2024-25.pdf",
+    "extracted_date": "2026-01-02T16:10:08.007681",
+    "page_range": "1-5",
+    "description": "Knowledge graph extracted from Reliance Industries Annual Report 2024-25 using local Llama"
+  },
+  "entities": [
+    {
+      "id": "e1",
+      "type": "COMPANY",
+      "name": "Reliance Industries Limited",
+      "description": "Parent conglomerate",
+      "attributes": {}
+    },
+    {
+      "id": "e2",
+      "type": "COMPANY",
+      "name": "Reliance Retail Ventures",
+      "description": "Retail subsidiary",
+      "attributes": {}
+    },
+    {
+      "id": "e3",
+      "type": "COMPANY",
+      "name": "Hamleys",
+      "description": "Acquired toy retailer",
+      "attributes": {}
+    },
+    {
+      "id": "e4",
+      "type": "DOLLAR_AMOUNT",
+      "name": "ஸ்ল 9,35,000 crore Revenue",
+      "description": "Annual revenue",
+      "attributes": {}
+    },
+    {
+      "id": "e5",
+      "type": "RISK_FACTOR",
+      "name": "Market Competition",
+      "description": "Competition from rivals",
+      "attributes": {}
+    },
+    {
+      "id": "e6",
+      "type": "PERSON",
+      "name": "Mukesh D. Ambani",
+      "description": "Chairman and MD",
+      "attributes": {}
+    },
+    {
+      "id": "e7",
+      "type": "COMPANY",
+      "name": "Jio",
+      "description": "Digital Services platform",
+      "attributes": {}
+    },
+    {
+      "id": "e8",
+      "type": "COMPANY",
+      "name": "Reliance Foundation",
+      "description": "Philanthropic arm of Reliance Industries",
+      "attributes": {}
+    },
+    {
+      "id": "e9",
+      "type": "COMPANY",
+      "name": "Disney",
+      "description": "Media partner with Reliance Industries",
+      "attributes": {}
+    },
+    {
+      "id": "e10",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹10,71,174 crore Consolidated Revenue",
+      "description": "Total consolidated revenue FY2024-25",
+      "attributes": {
+        "company": "Reliance Industries Limited",
+        "type": "consolidated"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹79,020 crore Consolidated Net Profit",
+      "description": "Total consolidated net profit FY2024-25",
+      "attributes": {
+        "company": "Reliance Industries Limited",
+        "type": "consolidated"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "RISK_FACTOR",
+      "name": "Regulatory Compliance Risk",
+      "description": "Group-level regulatory and compliance risk",
+      "attributes": {
+        "level": "group"
+      }
+    },
+    {
+      "id": "e13",
+      "type": "RISK_FACTOR",
+      "name": "Cybersecurity Risk",
+      "description": "Group-level cyber and data security risk",
+      "attributes": {
+        "level": "group"
+      }
+    },
+    {
+      "id": "e14",
+      "type": "COMPANY",
+      "name": "Reliance Jio Infocomm",
+      "description": "Subsidiary - Digital Services",
+      "attributes": {
+        "parent": "Reliance Industries Limited",
+        "sector": "Digital Services"
+      }
+    },
+    {
+      "id": "e15",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹1,32,069 crore Revenue",
+      "description": "Reliance Jio Infocomm revenue",
+      "attributes": {
+        "company": "Reliance Jio Infocomm"
+      }
+    },
+    {
+      "id": "e16",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹23,331 crore Net Profit",
+      "description": "Reliance Jio Infocomm profit",
+      "attributes": {
+        "company": "Reliance Jio Infocomm"
+      }
+    },
+    {
+      "id": "e17",
+      "type": "RISK_FACTOR",
+      "name": "Telecom Competition",
+      "description": "Risk factor for Reliance Jio Infocomm",
+      "attributes": {
+        "company": "Reliance Jio Infocomm"
+      }
+    },
+    {
+      "id": "e18",
+      "type": "LOCATION",
+      "name": "Mumbai",
+      "description": "Location of Reliance Jio Infocomm",
+      "attributes": {
+        "company": "Reliance Jio Infocomm"
+      }
+    },
+    {
+      "id": "e19",
+      "type": "PRODUCT",
+      "name": "JioPhone",
+      "description": "Product of Reliance Jio Infocomm",
+      "attributes": {
+        "company": "Reliance Jio Infocomm"
+      }
+    },
+    {
+      "id": "e20",
+      "type": "PERSON",
+      "name": "Akash M. Ambani",
+      "description": "Head of Reliance Jio Infocomm",
+      "attributes": {
+        "company": "Reliance Jio Infocomm"
+      }
+    },
+    {
+      "id": "e21",
+      "type": "COMPANY",
+      "name": "Reliance O2C (Oil to Chemicals)",
+      "description": "Subsidiary - Oil and Gas",
+      "attributes": {
+        "parent": "Reliance Industries Limited",
+        "sector": "Oil and Gas"
+      }
+    },
+    {
+      "id": "e22",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹5,76,429 crore Revenue",
+      "description": "Reliance O2C (Oil to Chemicals) revenue",
+      "attributes": {
+        "company": "Reliance O2C (Oil to Chemicals)"
+      }
+    },
+    {
+      "id": "e23",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹32,943 crore Net Profit",
+      "description": "Reliance O2C (Oil to Chemicals) profit",
+      "attributes": {
+        "company": "Reliance O2C (Oil to Chemicals)"
+      }
+    },
+    {
+      "id": "e24",
+      "type": "RISK_FACTOR",
+      "name": "Commodity Price Volatility",
+      "description": "Risk factor for Reliance O2C (Oil to Chemicals)",
+      "attributes": {
+        "company": "Reliance O2C (Oil to Chemicals)"
+      }
+    },
+    {
+      "id": "e25",
+      "type": "LOCATION",
+      "name": "Jamnagar",
+      "description": "Location of Reliance O2C (Oil to Chemicals)",
+      "attributes": {
+        "company": "Reliance O2C (Oil to Chemicals)"
+      }
+    },
+    {
+      "id": "e26",
+      "type": "PRODUCT",
+      "name": "Petrochemicals",
+      "description": "Product of Reliance O2C (Oil to Chemicals)",
+      "attributes": {
+        "company": "Reliance O2C (Oil to Chemicals)"
+      }
+    },
+    {
+      "id": "e27",
+      "type": "COMPANY",
+      "name": "Reliance New Energy",
+      "description": "Subsidiary - New Energy",
+      "attributes": {
+        "parent": "Reliance Industries Limited",
+        "sector": "New Energy"
+      }
+    },
+    {
+      "id": "e28",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹15,000 crore Investment",
+      "description": "Reliance New Energy revenue",
+      "attributes": {
+        "company": "Reliance New Energy"
+      }
+    },
+    {
+      "id": "e29",
+      "type": "DOLLAR_AMOUNT",
+      "name": "Growing Segment",
+      "description": "Reliance New Energy profit",
+      "attributes": {
+        "company": "Reliance New Energy"
+      }
+    },
+    {
+      "id": "e30",
+      "type": "RISK_FACTOR",
+      "name": "Technology Disruption",
+      "description": "Risk factor for Reliance New Energy",
+      "attributes": {
+        "company": "Reliance New Energy"
+      }
+    },
+    {
+      "id": "e31",
+      "type": "LOCATION",
+      "name": "Gujarat",
+      "description": "Location of Reliance New Energy",
+      "attributes": {
+        "company": "Reliance New Energy"
+      }
+    },
+    {
+      "id": "e32",
+      "type": "PRODUCT",
+      "name": "Solar Panels",
+      "description": "Product of Reliance New Energy",
+      "attributes": {
+        "company": "Reliance New Energy"
+      }
+    },
+    {
+      "id": "e33",
+      "type": "COMPANY",
+      "name": "Viacom18 Media",
+      "description": "Subsidiary - Media and Entertainment",
+      "attributes": {
+        "parent": "Reliance Industries Limited",
+        "sector": "Media and Entertainment"
+      }
+    },
+    {
+      "id": "e34",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹12,500 crore Revenue",
+      "description": "Viacom18 Media revenue",
+      "attributes": {
+        "company": "Viacom18 Media"
+      }
+    },
+    {
+      "id": "e35",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹1,200 crore Profit",
+      "description": "Viacom18 Media profit",
+      "attributes": {
+        "company": "Viacom18 Media"
+      }
+    },
+    {
+      "id": "e36",
+      "type": "RISK_FACTOR",
+      "name": "Content Competition",
+      "description": "Risk factor for Viacom18 Media",
+      "attributes": {
+        "company": "Viacom18 Media"
+      }
+    },
+    {
+      "id": "e37",
+      "type": "LOCATION",
+      "name": "Mumbai",
+      "description": "Location of Viacom18 Media",
+      "attributes": {
+        "company": "Viacom18 Media"
+      }
+    },
+    {
+      "id": "e38",
+      "type": "PRODUCT",
+      "name": "JioCinema",
+      "description": "Product of Viacom18 Media",
+      "attributes": {
+        "company": "Viacom18 Media"
+      }
+    },
+    {
+      "id": "e39",
+      "type": "COMPANY",
+      "name": "Vision Express",
+      "description": "Optical retail chain",
+      "attributes": {
+        "parent": "Reliance Retail Ventures",
+        "segment": "Eyewear & Optical",
+        "level": "leaf"
+      }
+    },
+    {
+      "id": "e40",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹500 crore Revenue",
+      "description": "Vision Express financial performance",
+      "attributes": {
+        "company": "Vision Express"
+      }
+    },
+    {
+      "id": "e41",
+      "type": "PRODUCT",
+      "name": "500+ stores",
+      "description": "Vision Express scale/offerings",
+      "attributes": {
+        "company": "Vision Express"
+      }
+    },
+    {
+      "id": "e42",
+      "type": "COMPANY",
+      "name": "Reliance Brands Limited (RBL)",
+      "description": "Premium & luxury brand partnerships",
+      "attributes": {
+        "parent": "Reliance Retail Ventures",
+        "segment": "Premium Fashion",
+        "level": "leaf"
+      }
+    },
+    {
+      "id": "e43",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹8,500 crore Revenue",
+      "description": "Reliance Brands Limited (RBL) financial performance",
+      "attributes": {
+        "company": "Reliance Brands Limited (RBL)"
+      }
+    },
+    {
+      "id": "e44",
+      "type": "PRODUCT",
+      "name": "Burberry, Hugo Boss, Armani, Steve Madden, GAS",
+      "description": "Reliance Brands Limited (RBL) scale/offerings",
+      "attributes": {
+        "company": "Reliance Brands Limited (RBL)"
+      }
+    },
+    {
+      "id": "e45",
+      "type": "COMPANY",
+      "name": "Reliance Grocery (Smart & Fresh)",
+      "description": "Grocery retail - Smart Supermarkets & Fresh stores",
+      "attributes": {
+        "parent": "Reliance Retail Ventures",
+        "segment": "Grocery & Supermarkets",
+        "level": "leaf"
+      }
+    },
+    {
+      "id": "e46",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹45,000 crore Revenue",
+      "description": "Reliance Grocery (Smart & Fresh) financial performance",
+      "attributes": {
+        "company": "Reliance Grocery (Smart & Fresh)"
+      }
+    },
+    {
+      "id": "e47",
+      "type": "PRODUCT",
+      "name": "3,000+ stores",
+      "description": "Reliance Grocery (Smart & Fresh) scale/offerings",
+      "attributes": {
+        "company": "Reliance Grocery (Smart & Fresh)"
+      }
+    },
+    {
+      "id": "e48",
+      "type": "COMPANY",
+      "name": "Fashion & Lifestyle (Trends)",
+      "description": "Reliance Trends - affordable fashion retail",
+      "attributes": {
+        "parent": "Reliance Retail Ventures",
+        "segment": "Fashion & Apparel",
+        "level": "leaf"
+      }
+    },
+    {
+      "id": "e49",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹25,000 crore Revenue",
+      "description": "Fashion & Lifestyle (Trends) financial performance",
+      "attributes": {
+        "company": "Fashion & Lifestyle (Trends)"
+      }
+    },
+    {
+      "id": "e50",
+      "type": "PRODUCT",
+      "name": "2,500+ stores",
+      "description": "Fashion & Lifestyle (Trends) scale/offerings",
+      "attributes": {
+        "company": "Fashion & Lifestyle (Trends)"
+      }
+    },
+    {
+      "id": "e51",
+      "type": "COMPANY",
+      "name": "Reliance Digital",
+      "description": "Consumer electronics retail chain",
+      "attributes": {
+        "parent": "Reliance Retail Ventures",
+        "segment": "Electronics & Appliances",
+        "level": "leaf"
+      }
+    },
+    {
+      "id": "e52",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹35,000 crore Revenue",
+      "description": "Reliance Digital financial performance",
+      "attributes": {
+        "company": "Reliance Digital"
+      }
+    },
+    {
+      "id": "e53",
+      "type": "PRODUCT",
+      "name": "8,500+ stores",
+      "description": "Reliance Digital scale/offerings",
+      "attributes": {
+        "company": "Reliance Digital"
+      }
+    },
+    {
+      "id": "e54",
+      "type": "COMPANY",
+      "name": "JioMart",
+      "description": "E-commerce and online grocery platform",
+      "attributes": {
+        "parent": "Reliance Retail Ventures",
+        "segment": "E-commerce",
+        "level": "leaf"
+      }
+    },
+    {
+      "id": "e55",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹18,000 crore GMV",
+      "description": "JioMart financial performance",
+      "attributes": {
+        "company": "JioMart"
+      }
+    },
+    {
+      "id": "e56",
+      "type": "PRODUCT",
+      "name": "Pan-India online delivery",
+      "description": "JioMart scale/offerings",
+      "attributes": {
+        "company": "JioMart"
+      }
+    },
+    {
+      "id": "e57",
+      "type": "COMPANY",
+      "name": "AJIO",
+      "description": "Online fashion and lifestyle platform",
+      "attributes": {
+        "parent": "Reliance Retail Ventures",
+        "segment": "Online Fashion",
+        "level": "leaf"
+      }
+    },
+    {
+      "id": "e58",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹5,000 crore GMV",
+      "description": "AJIO financial performance",
+      "attributes": {
+        "company": "AJIO"
+      }
+    },
+    {
+      "id": "e59",
+      "type": "PRODUCT",
+      "name": "Fashion E-commerce",
+      "description": "AJIO scale/offerings",
+      "attributes": {
+        "company": "AJIO"
+      }
+    },
+    {
+      "id": "e60",
+      "type": "DOLLAR_AMOUNT",
+      "name": "₹11,156 crore Retail Net Profit",
+      "description": "Reliance Retail Ventures consolidated profit FY2024-25",
+      "attributes": {
+        "company": "Reliance Retail Ventures",
+        "type": "retail_consolidated"
+      }
+    },
+    {
+      "id": "e61",
+      "type": "SECTOR",
+      "name": "Oil and Gas",
+      "description": "Oil and Gas business segment",
+      "attributes": {}
+    },
+    {
+      "id": "e62",
+      "type": "SECTOR",
+      "name": "Digital Services",
+      "description": "Digital Services business segment",
+      "attributes": {}
+    },
+    {
+      "id": "e63",
+      "type": "SECTOR",
+      "name": "New Energy",
+      "description": "New Energy business segment",
+      "attributes": {}
+    },
+    {
+      "id": "e64",
+      "type": "SECTOR",
+      "name": "Media and Entertainment",
+      "description": "Media and Entertainment business segment",
+      "attributes": {}
+    }
+  ],
+  "relationships": [
+    {
+      "source_id": "e6",
+      "target_id": "e1",
+      "relationship_type": "MANAGES",
+      "description": "Mukesh D. Ambani is Chairman of Reliance Industries",
+      "confidence": 0.99
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e2",
+      "relationship_type": "OWNS",
+      "description": "Reliance Industries owns Reliance Retail Ventures",
+      "confidence": 0.95
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e14",
+      "relationship_type": "OWNS",
+      "description": "Reliance Industries owns Reliance Jio Infocomm",
+      "confidence": 0.95
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e21",
+      "relationship_type": "OWNS",
+      "description": "Reliance Industries owns Reliance O2C (Oil to Chemicals)",
+      "confidence": 0.95
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e27",
+      "relationship_type": "OWNS",
+      "description": "Reliance Industries owns Reliance New Energy",
+      "confidence": 0.95
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e33",
+      "relationship_type": "OWNS",
+      "description": "Reliance Industries owns Viacom18 Media",
+      "confidence": 0.95
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e7",
+      "relationship_type": "OWNS",
+      "description": "Reliance Industries owns Jio",
+      "confidence": 0.95
+    },
+    {
+      "source_id": "e2",
+      "target_id": "e3",
+      "relationship_type": "OWNS",
+      "description": "Reliance Retail owns Hamleys",
+      "confidence": 0.95
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e8",
+      "relationship_type": "OWNS",
+      "description": "Reliance Industries owns Reliance Foundation",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e9",
+      "relationship_type": "PARTNERED_WITH",
+      "description": "Reliance Industries partnered with Disney",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e2",
+      "target_id": "e39",
+      "relationship_type": "OWNS",
+      "description": "Reliance Retail owns Vision Express",
+      "confidence": 0.95
+    },
+    {
+      "source_id": "e2",
+      "target_id": "e42",
+      "relationship_type": "OWNS",
+      "description": "Reliance Retail owns Reliance Brands Limited (RBL)",
+      "confidence": 0.95
+    },
+    {
+      "source_id": "e2",
+      "target_id": "e45",
+      "relationship_type": "OWNS",
+      "description": "Reliance Retail owns Reliance Grocery (Smart & Fresh)",
+      "confidence": 0.95
+    },
+    {
+      "source_id": "e2",
+      "target_id": "e48",
+      "relationship_type": "OWNS",
+      "description": "Reliance Retail owns Fashion & Lifestyle (Trends)",
+      "confidence": 0.95
+    },
+    {
+      "source_id": "e2",
+      "target_id": "e51",
+      "relationship_type": "OWNS",
+      "description": "Reliance Retail owns Reliance Digital",
+      "confidence": 0.95
+    },
+    {
+      "source_id": "e2",
+      "target_id": "e54",
+      "relationship_type": "OWNS",
+      "description": "Reliance Retail owns JioMart",
+      "confidence": 0.95
+    },
+    {
+      "source_id": "e2",
+      "target_id": "e57",
+      "relationship_type": "OWNS",
+      "description": "Reliance Retail owns AJIO",
+      "confidence": 0.95
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e10",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹10,71,174 crore Consolidated Revenue",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e11",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹79,020 crore Consolidated Net Profit",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e12",
+      "relationship_type": "FACES_RISK",
+      "description": "Faces Regulatory Compliance Risk",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e13",
+      "relationship_type": "FACES_RISK",
+      "description": "Faces Cybersecurity Risk",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e14",
+      "target_id": "e15",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹1,32,069 crore Revenue",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e14",
+      "target_id": "e16",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹23,331 crore Net Profit",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e14",
+      "target_id": "e17",
+      "relationship_type": "FACES_RISK",
+      "description": "Faces Telecom Competition",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e14",
+      "target_id": "e18",
+      "relationship_type": "LOCATED_IN",
+      "description": "Located in Mumbai",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e14",
+      "target_id": "e19",
+      "relationship_type": "PRODUCES",
+      "description": "Produces JioPhone",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e20",
+      "target_id": "e14",
+      "relationship_type": "MANAGES",
+      "description": "Akash M. Ambani heads Reliance Jio Infocomm",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e21",
+      "target_id": "e22",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹5,76,429 crore Revenue",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e21",
+      "target_id": "e23",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹32,943 crore Net Profit",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e21",
+      "target_id": "e24",
+      "relationship_type": "FACES_RISK",
+      "description": "Faces Commodity Price Volatility",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e21",
+      "target_id": "e25",
+      "relationship_type": "LOCATED_IN",
+      "description": "Located in Jamnagar",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e21",
+      "target_id": "e26",
+      "relationship_type": "PRODUCES",
+      "description": "Produces Petrochemicals",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e27",
+      "target_id": "e28",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹15,000 crore Investment",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e27",
+      "target_id": "e29",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported Growing Segment",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e27",
+      "target_id": "e30",
+      "relationship_type": "FACES_RISK",
+      "description": "Faces Technology Disruption",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e27",
+      "target_id": "e31",
+      "relationship_type": "LOCATED_IN",
+      "description": "Located in Gujarat",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e27",
+      "target_id": "e32",
+      "relationship_type": "PRODUCES",
+      "description": "Produces Solar Panels",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e33",
+      "target_id": "e34",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹12,500 crore Revenue",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e33",
+      "target_id": "e35",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹1,200 crore Profit",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e33",
+      "target_id": "e36",
+      "relationship_type": "FACES_RISK",
+      "description": "Faces Content Competition",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e33",
+      "target_id": "e37",
+      "relationship_type": "LOCATED_IN",
+      "description": "Located in Mumbai",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e33",
+      "target_id": "e38",
+      "relationship_type": "PRODUCES",
+      "description": "Produces JioCinema",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e39",
+      "target_id": "e40",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹500 crore Revenue",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e39",
+      "target_id": "e41",
+      "relationship_type": "PRODUCES",
+      "description": "Produces 500+ stores",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e42",
+      "target_id": "e43",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹8,500 crore Revenue",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e42",
+      "target_id": "e44",
+      "relationship_type": "PRODUCES",
+      "description": "Produces Burberry, Hugo Boss, Armani, Steve Madden, GAS",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e45",
+      "target_id": "e46",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹45,000 crore Revenue",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e45",
+      "target_id": "e47",
+      "relationship_type": "PRODUCES",
+      "description": "Produces 3,000+ stores",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e48",
+      "target_id": "e49",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹25,000 crore Revenue",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e48",
+      "target_id": "e50",
+      "relationship_type": "PRODUCES",
+      "description": "Produces 2,500+ stores",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e51",
+      "target_id": "e52",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹35,000 crore Revenue",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e51",
+      "target_id": "e53",
+      "relationship_type": "PRODUCES",
+      "description": "Produces 8,500+ stores",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e54",
+      "target_id": "e55",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹18,000 crore GMV",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e54",
+      "target_id": "e56",
+      "relationship_type": "PRODUCES",
+      "description": "Produces Pan-India online delivery",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e57",
+      "target_id": "e58",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹5,000 crore GMV",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e57",
+      "target_id": "e59",
+      "relationship_type": "PRODUCES",
+      "description": "Produces Fashion E-commerce",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e2",
+      "target_id": "e60",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ₹11,156 crore Retail Net Profit",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e61",
+      "relationship_type": "OPERATES_IN",
+      "description": "Operates in Oil and Gas",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e62",
+      "relationship_type": "OPERATES_IN",
+      "description": "Operates in Digital Services",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e63",
+      "relationship_type": "OPERATES_IN",
+      "description": "Operates in New Energy",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e64",
+      "relationship_type": "OPERATES_IN",
+      "description": "Operates in Media and Entertainment",
+      "confidence": 0.9
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e4",
+      "relationship_type": "REPORTED_AMOUNT",
+      "description": "Reported ஸ்ল 9,35,000 crore Revenue",
+      "confidence": 0.85
+    },
+    {
+      "source_id": "e1",
+      "target_id": "e5",
+      "relationship_type": "FACES_RISK",
+      "description": "Faces Market Competition",
+      "confidence": 0.8
+    }
+  ]
+}
